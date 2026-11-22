@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shiftless
+      POSTGRES_PASSWORD: shiftless
+      POSTGRES_DB: shiftless
+    # log_lock_waits: Postgres logs any statement that waits longer than deadlock_timeout for a lock.
+    command: ["postgres", "-c", "max_connections=200", "-c", "log_lock_waits=on", "-c", "shared_buffers=256MB"]
+    ports: ["5548:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shiftless"]
+      interval: 2s
+      retries: 30
