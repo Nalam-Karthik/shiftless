@@ -1,0 +1,28 @@
+{
+  "mode": "unsafe",
+  "rows": 1000000,
+  "rate": 300,
+  "duration_s": 90,
+  "requests": 26864,
+  "failed": 4767,
+  "dropped": 137,
+  "p50_ms": 1.766,
+  "p99_ms": 2002.11448,
+  "max_ms": 10000.209,
+  "over_1s": 3419,
+  "max_sessions_waiting_on_locks": 21,
+  "longest_lock_wait_s": 12.414682,
+  "seconds_with_lock_waits": 12.0,
+  "migration_s": 12.9,
+  "migration_window": [
+    20,
+    32
+  ],
+  "steps": [
+    [
+      "alembic -n unsafe upgrade head",
+      12.9
+    ]
+  ],
+  "timeline": "..........XXXXXXXo..........................."
+}

@@ -1,0 +1,36 @@
+{
+  "mode": "safe",
+  "rows": 1000000,
+  "rate": 300,
+  "duration_s": 90,
+  "requests": 27001,
+  "failed": 0,
+  "dropped": 0,
+  "p50_ms": 1.575,
+  "p99_ms": 68.862,
+  "max_ms": 204.978,
+  "over_1s": 0,
+  "max_sessions_waiting_on_locks": 21,
+  "longest_lock_wait_s": 0.199828,
+  "seconds_with_lock_waits": 0.8,
+  "migration_s": 20.2,
+  "migration_window": [
+    20,
+    40
+  ],
+  "steps": [
+    [
+      "alembic upgrade 0002 (expand)",
+      6.3
+    ],
+    [
+      "shiftless-backfill phone_e164",
+      12.4
+    ],
+    [
+      "alembic upgrade 0004 (index + NOT NULL)",
+      1.5
+    ]
+  ],
+  "timeline": "............................................."
+}
