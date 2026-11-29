@@ -1,0 +1,23 @@
+name: ci
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: shiftless, POSTGRES_PASSWORD: shiftless, POSTGRES_DB: shiftless }
+        ports: ["5548:5432"]
+        options: >-
+          --health-cmd "pg_isready -U shiftless" --health-interval 2s --health-retries 30
+    env:
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv venv --python 3.13 .venv && uv pip install --python .venv/bin/python -e ".[dev]"
+      - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
+      - name: Lint migrations (annotates the PR on unsafe operations)
+        run: .venv/bin/python -m shiftless.lint.cli --format github
+      - run: .venv/bin/pytest -q --cov=shiftless
